@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vesta AI | The Future of Property Visualization</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts: Inter & Playfair -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:italic,wght@400;500&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+
+    <script src="script.js" defer></script>
+</head>
+<body class="selection:bg-emerald-100 selection:text-emerald-900">
+
+    <div class="noise-bg"></div>
+    <div id="cursor-dot"></div>
+    <div id="cursor-ring"></div>
+    <div id="scroll-line"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-1000 py-6">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <div class="flex items-center space-x-3 group">
+                <div class="relative w-10 h-10 bg-slate-950 rounded-xl flex items-center justify-center overflow-hidden">
+                    <div class="absolute inset-0 bg-emerald-500 transform translate-y-full group-hover:translate-y-0 transition-transform duration-500"></div>
+                    <i data-lucide="sparkles" class="relative z-10 text-white w-5 h-5 group-hover:rotate-12 transition-transform"></i>
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-lg font-bold tracking-tight leading-none">VESTA AI</span>
+                    <span class="text-[9px] text-slate-400 font-bold tracking-[0.3em] uppercase">Visual Systems</span>
+                </div>
+            </div>
+
+            <!-- Desktop Nav -->
+            <div class="hidden md:flex items-center space-x-12">
+                <div class="flex items-center space-x-10">
+                    <a href="#engine" class="group text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400 hover:text-slate-950 transition-all flex flex-col">
+                        Engine
+                        <span class="h-px w-0 bg-slate-950 group-hover:w-full transition-all duration-300"></span>
+                    </a>
+                    <a href="#ecosystem" class="group text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400 hover:text-slate-950 transition-all flex flex-col">
+                        Ecosystem
+                        <span class="h-px w-0 bg-slate-950 group-hover:w-full transition-all duration-300"></span>
+                    </a>
+                    <a href="#vision" class="group text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400 hover:text-slate-950 transition-all flex flex-col">
+                        Vision
+                        <span class="h-px w-0 bg-slate-950 group-hover:w-full transition-all duration-300"></span>
+                    </a>
+                </div>
+                <button class="magnetic bg-slate-950 text-white px-8 py-3 rounded-full text-[10px] font-bold uppercase tracking-widest hover:bg-emerald-600 transition-colors shadow-xl">
+                    Request Access
+                </button>
+            </div>
+
+            <button class="md:hidden" id="menu-btn"><i data-lucide="menu"></i></button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-48 pb-24 md:pt-72 md:pb-48 overflow-hidden">
+        <div id="hero-spotlight"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="max-w-5xl">
+                <div class="inline-flex items-center space-x-3 mb-12 blur-reveal">
+                    <span class="h-[1px] w-10 bg-emerald-500"></span>
+                    <span class="text-[10px] font-black tracking-[0.4em] text-emerald-600 uppercase">Proptech redefined</span>
+                </div>
+                
+                <h1 class="text-7xl md:text-9xl font-bold tracking-tighter text-slate-950 leading-[0.85] mb-16">
+                    <span class="blur-reveal block">Visualize the</span>
+                    <span class="blur-reveal block text-slate-300 font-serif italic">unbuilt</span> 
+                    <span class="blur-reveal block">perfection.</span>
+                </h1>
+
+                <div class="grid md:grid-cols-2 gap-12 items-end blur-reveal">
+                    <p class="text-xl md:text-2xl text-slate-500 font-light leading-relaxed">
+                        Precision-engineered for elite developers. Vesta AI delivers neural property visualization that drives conversion before ground-breaking.
+                    </p>
+                    <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-8">
+                        <button class="magnetic bg-slate-950 text-white px-10 py-6 rounded-full text-lg font-bold flex items-center justify-center hover:shadow-[0_20px_40px_rgba(0,0,0,0.15)] transition-all">
+                            Enter Platform
+                            <i data-lucide="move-right" class="ml-3 w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kinetic Marquee -->
+    <div class="py-12 border-y border-slate-100 overflow-hidden bg-white">
+        <div class="marquee-container">
+            <div class="marquee-content space-x-20 px-10">
+                <span class="text-2xl font-bold text-slate-200 uppercase tracking-tighter">Goldman Sachs</span>
+                <span class="text-2xl font-bold text-slate-200 uppercase tracking-tighter">Related Companies</span>
+                <span class="text-2xl font-bold text-slate-200 uppercase tracking-tighter">Brookfield</span>
+                <span class="text-2xl font-bold text-slate-200 uppercase tracking-tighter">Hines</span>
+                <span class="text-2xl font-bold text-slate-200 uppercase tracking-tighter">Lendlease</span>
+                <span class="text-2xl font-bold text-slate-200 uppercase tracking-tighter">Tishman Speyer</span>
+                <!-- Duplicate for seamless loop -->
+                <span class="text-2xl font-bold text-slate-200 uppercase tracking-tighter">Goldman Sachs</span>
+                <span class="text-2xl font-bold text-slate-200 uppercase tracking-tighter">Related Companies</span>
+                <span class="text-2xl font-bold text-slate-200 uppercase tracking-tighter">Brookfield</span>
+                <span class="text-2xl font-bold text-slate-200 uppercase tracking-tighter">Hines</span>
+                <span class="text-2xl font-bold text-slate-200 uppercase tracking-tighter">Lendlease</span>
+                <span class="text-2xl font-bold text-slate-200 uppercase tracking-tighter">Tishman Speyer</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Engine: Before/After -->
+    <section id="engine" class="py-24 md:py-48 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-12 gap-20 items-center">
+                <div class="lg:col-span-5 blur-reveal">
+                    <h2 class="text-5xl md:text-7xl font-bold tracking-tight mb-10 leading-[0.9]">Truth in <br/><span class="text-emerald-500">every pixel.</span></h2>
+                    <p class="text-xl text-slate-500 font-light mb-12 leading-relaxed">
+                        Our engine simulates global illumination, sub-surface scattering, and refractive physics to create assets that are indistinguishable from photography.
+                    </p>
+                    <div class="grid grid-cols-2 gap-8 mb-12">
+                        <div>
+                            <div class="text-4xl font-bold mb-1">0.6s</div>
+                            <div class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Inference Time</div>
+                        </div>
+                        <div>
+                            <div class="text-4xl font-bold mb-1">12K</div>
+                            <div class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Max Export</div>
+                        </div>
+                    </div>
+                    <button class="magnetic border border-slate-200 px-8 py-4 rounded-full font-bold text-sm uppercase tracking-widest hover:bg-white transition-all">
+                        Technical Whitepaper
+                    </button>
+                </div>
+                
+                <div class="lg:col-span-7 blur-reveal">
+                    <div class="slider-container" id="before-after-slider">
+                        <div class="slider-before" style="background-image: url('https://images.unsplash.com/photo-1503387762-592dea58ef23?auto=format&fit=crop&q=80&w=1200'); filter: grayscale(1) brightness(0.8);"></div>
+                        <div class="slider-after" id="slider-overlay" style="background-image: url('https://images.unsplash.com/photo-1600607687940-4e525cb35797?auto=format&fit=crop&q=80&w=1200');"></div>
+                        <div class="slider-handle" id="slider-handle">
+                            <i data-lucide="move-horizontal" class="text-slate-400 w-5 h-5"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bento Ecosystem -->
+    <section id="ecosystem" class="py-24 md:py-48 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="mb-24 blur-reveal">
+                <h2 class="text-5xl md:text-8xl font-bold tracking-tighter mb-8">The complete suite.</h2>
+                <p class="text-2xl text-slate-500 font-light max-w-2xl">From first sketch to digital twin, we bridge the gap between imagination and physical reality.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 auto-rows-[300px]">
+                <!-- Large Item -->
+                <div class="md:col-span-2 md:row-span-2 group relative bg-slate-950 rounded-[3rem] overflow-hidden p-12 text-white blur-reveal">
+                    <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=1200" class="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:scale-110 transition-transform duration-[3s]" alt="Building">
+                    <div class="relative z-10 h-full flex flex-col justify-end">
+                        <div class="text-emerald-400 font-bold tracking-widest text-[10px] uppercase mb-4">Core Module</div>
+                        <h3 class="text-4xl font-bold mb-6">Neural Masterplans</h3>
+                        <p class="text-slate-400 text-lg font-light leading-relaxed max-w-sm">Simulate light, weather, and life across entire city blocks with zero latency.</p>
+                    </div>
+                </div>
+
+                <!-- Vertical Stats -->
+                <div class="group relative bg-emerald-500 rounded-[3rem] p-12 flex flex-col justify-between blur-reveal">
+                    <i data-lucide="trending-up" class="text-emerald-950 w-12 h-12"></i>
+                    <div>
+                        <div class="text-5xl font-bold text-emerald-950 mb-2">+42%</div>
+                        <p class="text-emerald-900/60 font-bold uppercase text-[9px] tracking-widest">Sales Velocity Lift</p>
+                    </div>
+                </div>
+
+                <!-- Media Asset -->
+                <div class="group relative bg-slate-100 rounded-[3rem] overflow-hidden blur-reveal">
+                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" alt="Interior">
+                </div>
+
+                <!-- Wide Asset -->
+                <div class="md:col-span-2 group relative bg-white border border-slate-100 rounded-[3rem] p-12 flex items-center justify-between blur-reveal">
+                    <div class="max-w-xs">
+                        <h3 class="text-2xl font-bold mb-4">Vision Pro Ready</h3>
+                        <p class="text-slate-500 font-light">Immersive spatial computing exports native to the engine.</p>
+                    </div>
+                    <div class="w-24 h-24 bg-slate-950 rounded-full flex items-center justify-center text-white">
+                        <i data-lucide="glasses" class="w-10 h-10"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="py-48 md:py-72 text-center bg-slate-950 text-white rounded-[4rem] mx-4 mb-4 overflow-hidden relative blur-reveal">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-emerald-500 via-transparent to-transparent"></div>
+        </div>
+        <div class="relative z-10 max-w-5xl mx-auto px-6">
+            <h2 class="text-6xl md:text-9xl font-bold tracking-tighter mb-16 leading-none">Defined by <br/><span class="text-emerald-500 font-serif italic">precision.</span></h2>
+            <div class="flex flex-col md:flex-row justify-center items-center space-y-8 md:space-y-0 md:space-x-12">
+                <button class="magnetic bg-white text-slate-950 px-12 py-7 rounded-full text-2xl font-bold hover:scale-105 transition-all shadow-2xl">
+                    Request Briefing
+                </button>
+                <p class="text-slate-400 font-medium max-w-[200px] text-left border-l border-slate-800 pl-8">
+                    Strictly limited to 5 new development partners per quarter.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white pt-32 pb-12 border-t border-slate-100">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-16 mb-24">
+                <div class="col-span-2">
+                    <div class="flex items-center space-x-3 mb-8">
+                        <div class="w-10 h-10 bg-slate-950 rounded-xl flex items-center justify-center"><i data-lucide="sparkles" class="text-white w-5 h-5"></i></div>
+                        <span class="text-2xl font-bold tracking-tight uppercase">VESTA AI</span>
+                    </div>
+                    <p class="text-xl text-slate-500 font-light leading-relaxed max-w-sm">The world's first AI infrastructure for luxury real estate development.</p>
+                </div>
+                <div class="space-y-6">
+                    <h5 class="text-[10px] font-bold uppercase tracking-[0.3em] text-slate-400">Navigation</h5>
+                    <ul class="space-y-4 font-bold text-sm">
+                        <li><a href="#" class="hover:text-emerald-500 transition-colors">Our Engine</a></li>
+                        <li><a href="#" class="hover:text-emerald-500 transition-colors">Digital Twins</a></li>
+                        <li><a href="#" class="hover:text-emerald-500 transition-colors">Case Studies</a></li>
+                    </ul>
+                </div>
+                <div class="space-y-6">
+                    <h5 class="text-[10px] font-bold uppercase tracking-[0.3em] text-slate-400">Social</h5>
+                    <ul class="space-y-4 font-bold text-sm">
+                        <li><a href="#" class="hover:text-emerald-500 transition-colors">LinkedIn</a></li>
+                        <li><a href="#" class="hover:text-emerald-500 transition-colors">Instagram</a></li>
+                        <li><a href="#" class="hover:text-emerald-500 transition-colors">X / Twitter</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-12 border-t border-slate-100 flex flex-col md:flex-row justify-between items-center text-[9px] font-bold uppercase tracking-[0.3em] text-slate-400">
+                <p>© 2024 Vesta AI. Engineered for luxury.</p>
+                <div class="flex space-x-12 mt-8 md:mt-0">
+                    <a href="#" class="hover:text-slate-950">Privacy</a>
+                    <a href="#" class="hover:text-slate-900">Legal</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    
+</body>
+</html>
